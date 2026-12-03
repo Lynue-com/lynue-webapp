@@ -85,7 +85,7 @@ This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framewo
 For Cloudflare Workers Builds, connect this repository and set the production branch to `main`. In **Settings > Build**:
 
 - Leave **Build command** empty. Do not use `npx cf build`: it detects the `next` dependency and runs `next build`, which does not produce the Worker build output.
-- Set **Deploy command** to `npm run deploy`. vinext builds the app and deploys it to the Worker named `vamlar`.
+- Set **Deploy command** to `npm run deploy`. vinext builds the app and deploys it to the Worker named `lynue-webapp`.
 - Set `CLOUDFLARE_ACCOUNT_ID` in build variables. Configure a Workers Build API token with **Edit Cloudflare Workers** permission if the managed token is not available to the deploy command.
 - Configure Worker runtime variables/secrets in Cloudflare: `API_URL` is required; set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 

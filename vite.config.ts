@@ -16,6 +16,11 @@ export default defineConfig({
       },
     }),
     cloudflare({
+      config: {
+        name: "lynue-webapp",
+        compatibility_date: "2026-12-03",
+        compatibility_flags: ["nodejs_compat"],
+      },
       viteEnvironment: {
         name: "rsc",
         childEnvironments: ["ssr"],
