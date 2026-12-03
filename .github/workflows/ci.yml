@@ -33,3 +33,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check Cloudflare compatibility
+        run: npm exec -- vinext check
+
+      - name: Build for Cloudflare Workers
+        run: npm run build:vinext

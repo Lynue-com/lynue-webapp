@@ -1,10 +1,14 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
+const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+
 export default defineConfig({
+  ...(accountId ? { accountId } : {}),
   worker: defineWorker({
     name: "vamlar",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-03",
+    compatibilityFlags: ["nodejs_compat"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

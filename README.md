@@ -77,3 +77,15 @@ npm run dev
 ```bash
 npm run check
 ```
+
+## Deploy to Cloudflare Workers
+
+This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), Cloudflare's recommended path for running Next.js on Workers.
+
+1. Add `CLOUDFLARE_API_TOKEN` (scoped to **Edit Cloudflare Workers**) and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions secrets.
+2. Configure Worker runtime variables/secrets in Cloudflare: `API_URL` is required; set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
+3. Push to `main`. The deploy workflow builds and deploys the Worker named `vamlar`.
+
+For a local deployment, authenticate with `cf auth login` and run `npm run deploy:vinext`. Check compatibility and build without deploying with `npm exec -- vinext check` and `npm run build:vinext`.
+
+Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as GitHub Actions variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
