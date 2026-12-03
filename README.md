@@ -82,10 +82,13 @@ npm run check
 
 This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), Cloudflare's recommended path for running Next.js on Workers.
 
-1. Add `CLOUDFLARE_API_TOKEN` (scoped to **Edit Cloudflare Workers**) and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions secrets.
-2. Configure Worker runtime variables/secrets in Cloudflare: `API_URL` is required; set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
-3. Push to `main`. The deploy workflow builds and deploys the Worker named `vamlar`.
+For Cloudflare Workers Builds, connect this repository and set the production branch to `main`. In **Settings > Build**:
 
-For a local deployment, authenticate with `cf auth login` and run `npm run deploy:vinext`. Check compatibility and build without deploying with `npm exec -- vinext check` and `npm run build:vinext`.
+- Leave **Build command** empty. Do not use `npx cf build`: it detects the `next` dependency and runs `next build`, which does not produce the Worker build output.
+- Set **Deploy command** to `npm run deploy`. vinext builds the app and deploys it to the Worker named `vamlar`.
+- Set `CLOUDFLARE_ACCOUNT_ID` in build variables. Configure a Workers Build API token with **Edit Cloudflare Workers** permission if the managed token is not available to the deploy command.
+- Configure Worker runtime variables/secrets in Cloudflare: `API_URL` is required; set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 
-Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as GitHub Actions variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
+Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as build variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
+
+Push to `main` to trigger the Cloudflare build and deployment. For local deployment, run `npm run deploy` (authenticate with `cf auth login` first). Check compatibility and build without deploying with `npm exec -- vinext check` and `npm run build:vinext`.
