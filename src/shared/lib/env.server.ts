@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { normalizeBackendUrl } from "./backend-url";
 
 const schema = z.object({
   API_URL: z.string().url(),
@@ -11,7 +12,7 @@ let _cached: ServerEnv | null = null;
 
 function resolveServerApiUrl(): string {
   const explicitApiUrl = process.env.API_URL?.trim();
-  if (explicitApiUrl) return explicitApiUrl;
+  if (explicitApiUrl) return normalizeBackendUrl(explicitApiUrl);
 
   throw new Error("API_URL must be provided for server-side requests.");
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { type NextRequest, NextResponse } from "next/server";
+import { normalizeBackendUrl } from "@/shared/lib/backend-url";
 import { forgotPasswordSchema } from "../_utils";
 
 export async function POST(req: NextRequest) {
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest) {
       if (!backendUrl) {
         return { ok: false, status: 503, data: { message: "Backend not configured" } };
       }
-      const url = new URL(`${backendUrl}/api/auth/forgot-password`);
+      const url = new URL(`${normalizeBackendUrl(backendUrl)}/api/auth/forgot-password`);
       const response = await fetch(url.toString(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },

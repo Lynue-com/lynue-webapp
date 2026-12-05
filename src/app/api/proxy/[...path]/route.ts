@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { normalizeBackendUrl } from "@/shared/lib/backend-url";
 
 function getBackendUrl(): string {
   const backendUrl = process.env.API_URL?.trim();
@@ -6,12 +7,7 @@ function getBackendUrl(): string {
     throw new Error("API_URL must be set for API proxying.");
   }
 
-  const parsedUrl = new URL(backendUrl);
-  if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
-    throw new Error("API_URL must use HTTP or HTTPS.");
-  }
-
-  return parsedUrl.toString().replace(/\/+$/, "");
+  return normalizeBackendUrl(backendUrl);
 }
 
 function getUrl(path: string, query: URLSearchParams) {

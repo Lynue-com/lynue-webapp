@@ -90,7 +90,7 @@ For Cloudflare Workers Builds, connect this repository and set the production br
 
 The `cf` CLI and Vite plugin versions in this project are paired to generate the Build Output consumed by `cf deploy --prebuilt`. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
 
-- Configure Worker runtime variables/secrets in Cloudflare: `API_URL` is required; set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
+- Configure Worker runtime variables/secrets in Cloudflare: `API_URL` must point to the deployed API origin that serves `/health` and `/api/listings` (not a placeholder Worker); bare hostnames default to HTTPS. Set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 
 Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as build variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
 
