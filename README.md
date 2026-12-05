@@ -25,10 +25,11 @@ The app is intentionally thin. Backend services remain the source of truth for d
 
 ## Environment
 
-Copy `.env.example` values into your real environment.
+Copy `.env.example` values into your local environment.
 
 - `NEXT_PUBLIC_APP_URL`: Frontend public URL (example: `http://localhost:3000`)
-- `NEXT_PUBLIC_API_URL`: Backend base URL (example: `http://localhost:8080`)
+- `API_URL`: Server-only backend origin. In production, set the Cloudflare Worker variable to `https://backend-lynue.vamlar.workers.dev` after the backend Worker is deployed.
+- `NEXT_PUBLIC_API_URL`: Browser API path; keep this as `/api` so requests use the same-origin proxy.
 
 ## Scripts
 
@@ -90,7 +91,7 @@ For Cloudflare Workers Builds, connect this repository and set the production br
 
 The `cf` CLI and Vite plugin versions in this project are paired to generate the Build Output consumed by `cf deploy --prebuilt`. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
 
-- Configure Worker runtime variables/secrets in Cloudflare: `API_URL` must point to the deployed API origin that serves `/health` and `/api/listings` (not a placeholder Worker); bare hostnames default to HTTPS. Set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
+- Configure Worker runtime variables/secrets in Cloudflare: `API_URL` must point to the deployed backend Worker origin and that origin must serve JSON from `/health` and `/api/listings` (not a placeholder Worker). Set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 
 Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as build variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
 
