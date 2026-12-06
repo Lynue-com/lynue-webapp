@@ -81,18 +81,18 @@ npm run check
 
 ## Deploy to Cloudflare Workers
 
-This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) with Cloudflare's Vite plugin v2 and `cf` CLI. The generated Build Output is stored in `.cloudflare/output/`.
+This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) with Cloudflare's Vite plugin v2 and `cf` CLI. The generated Build Output is stored in `.cloudflare/output/`; Wrangler deploys the built Worker and retains dashboard-managed variables via `keep_vars`.
 
 For Cloudflare Workers Builds, connect this repository and set the production branch to `main`. In **Settings > Build**, use:
 
 - **Build command:** `npx cf build`
-- **Deploy command:** `npx cf deploy --prebuilt`
+- **Deploy command:** `npx wrangler deploy --config wrangler.jsonc`
 - **Root directory:** `/`
 
-The `cf` CLI and Vite plugin versions in this project are paired to generate the Build Output consumed by `cf deploy --prebuilt`. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
+The `cf` CLI and Vite plugin versions in this project generate the bundle consumed by Wrangler. Do not add `--force` to deployment: `wrangler.jsonc` preserves dashboard variables and avoids deleting runtime configuration. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
 
 - Configure Worker runtime variables/secrets in Cloudflare: `API_URL` must point to the deployed backend Worker origin and that origin must serve JSON from `/health` and `/api/listings` (not a placeholder Worker). Set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 
 Set optional `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` as build variables/secrets when needed. These values are compiled into the browser bundle; never put server secrets in `NEXT_PUBLIC_*` variables.
 
-Push to `main` to trigger the Cloudflare build and deployment. For local deployment, run `npm run deploy` (authenticate with `cf auth login` first). Check compatibility with `npm exec -- vinext check`; build output with `npx cf build`.
+Push to `main` to trigger the Cloudflare build and deployment. For local deployment, run `npm run build:cloudflare` followed by `npm run deploy` (authenticate with Wrangler first). Check compatibility with `npm exec -- vinext check`; build output with `npx cf build`.
