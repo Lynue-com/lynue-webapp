@@ -7,7 +7,7 @@ import { siteConfig } from "@/shared/config/site";
  * the codebase (sitemap, robots, metadata, email templates, auth routes).
  *
  * Rationale: `NEXT_PUBLIC_APP_URL` is a runtime deploy-time env var that can
- * be misconfigured (e.g. set to `https://lynue.com` while serving `vamlar.com`).
+ * be misconfigured (e.g. set to `https://vamlar.com` while serving `vamlar.com`).
  * Using it directly causes cross-domain URLs that Google Search Console rejects
  * ("URL not allowed"). The canonical domain is always `siteConfig.url`.
  */
