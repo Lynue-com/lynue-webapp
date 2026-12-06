@@ -83,13 +83,13 @@ npm run check
 
 This Next.js app uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) with Cloudflare's Vite plugin v2 and `cf` CLI. The generated Build Output is stored in `.cloudflare/output/`; Wrangler deploys the built Worker and retains dashboard-managed variables via `keep_vars`.
 
-For Cloudflare Workers Builds, connect this repository and set the production branch to `main`. In **Settings > Build**, use:
+Cloudflare Workers Builds can keep its existing commands:
 
 - **Build command:** `npx cf build`
-- **Deploy command:** `npx wrangler deploy --config wrangler.jsonc`
+- **Deploy command:** `npx cf deploy --prebuilt`
 - **Root directory:** `/`
 
-The `cf` CLI and Vite plugin versions in this project generate the bundle consumed by Wrangler. Do not add `--force` to deployment: `wrangler.jsonc` preserves dashboard variables and avoids deleting runtime configuration. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
+The `postinstall` script installs a local `cf` command shim. It delegates builds to Cloudflare's `cf` CLI and routes only `cf deploy --prebuilt` through `wrangler.jsonc`, so `keep_vars` protects dashboard-managed variables without changing Workers Builds settings. The `cf` CLI and Vite plugin versions in this project generate the bundle consumed by Wrangler. Do not use `--force`. Select a Workers Builds API token with permission to deploy the `lynue-webapp` Worker. `CLOUDFLARE_ACCOUNT_ID` is optional when the token identifies the account.
 
 - Configure Worker runtime variables/secrets in Cloudflare: `API_URL` must point to the deployed backend Worker origin and that origin must serve JSON from `/health` and `/api/listings` (not a placeholder Worker). Set `RESEND_API_KEY` for transactional email and `INDEXNOW_KEY` if IndexNow is enabled.
 
